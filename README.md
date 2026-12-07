@@ -1,16 +1,16 @@
-# React + Vite
+﻿# Taguig Scholarship Portal
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React and Vite conversion of the original Taguig Scholarship Portal prototype. Tailwind CSS is configured through the Vite plugin.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```sh
+npm install
+npm run dev
+```
 
-## React Compiler
+Use `npm run lint` to check the source and `npm run build` to create a production build in `dist/`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The portal includes an application form, student record and overview, live requirements search, notification filters, a mobile menu, and the original announcement and sample disbursement history. Applications, profile changes, and notification preferences live in React state for the current session. The account screens simulate navigation and form validation. Use sample information in the demo.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The original contains a document checklist and placeholder PDF links. This version opens the checklist from the requirements cards.

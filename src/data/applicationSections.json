@@ -1,0 +1,427 @@
+﻿[
+    {
+        "title":  "Personal Details",
+        "groups":  [
+                       {
+                           "title":  "",
+                           "fields":  [
+                                          {
+                                              "name":  "firstName",
+                                              "label":  "First Name",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "middleName",
+                                              "label":  "Middle Name",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "lastName",
+                                              "label":  "Last Name",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "birthday",
+                                              "label":  "Date of Birth",
+                                              "type":  "date"
+                                          },
+                                          {
+                                              "name":  "birthPlace",
+                                              "label":  "Place of Birth",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "age",
+                                              "label":  "Age",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "citizenship",
+                                              "label":  "Citizenship",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "sex",
+                                              "label":  "Sex",
+                                              "type":  "select",
+                                              "options":  [
+                                                              "Male",
+                                                              "Female"
+                                                          ]
+                                          },
+                                          {
+                                              "name":  "marital-status",
+                                              "label":  "Marital Status",
+                                              "type":  "select",
+                                              "options":  [
+                                                              "Single",
+                                                              "Married",
+                                                              "Widowed",
+                                                              "Separated"
+                                                          ]
+                                          },
+                                          {
+                                              "name":  "religion",
+                                              "label":  "Religion",
+                                              "type":  "text"
+                                          }
+                                      ]
+                       }
+                   ]
+    },
+    {
+        "title":  "Contact Information",
+        "groups":  [
+                       {
+                           "title":  "",
+                           "fields":  [
+                                          {
+                                              "name":  "email",
+                                              "label":  "Email Address",
+                                              "type":  "email"
+                                          },
+                                          {
+                                              "name":  "phone",
+                                              "label":  "Phone Number",
+                                              "type":  "tel"
+                                          },
+                                          {
+                                              "name":  "otherContact",
+                                              "label":  "Other Contact Number",
+                                              "type":  "tel"
+                                          },
+                                          {
+                                              "name":  "address",
+                                              "label":  "Address",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "street",
+                                              "label":  "Street",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "barangay",
+                                              "label":  "Barangay",
+                                              "type":  "select",
+                                              "options":  [
+                                                              "Bagumbayan",
+                                                              "Bambang",
+                                                              "Calzada",
+                                                              "Central Bicutan",
+                                                              "Central Signal Village",
+                                                              "Cembo",
+                                                              "Comembo",
+                                                              "East Rembo",
+                                                              "Fort Bonifacio",
+                                                              "Hagonoy",
+                                                              "Ibayo-Tipas",
+                                                              "Katuparan",
+                                                              "Ligid-Tipas",
+                                                              "Lower Bicutan",
+                                                              "Maharlika Village",
+                                                              "Napindan",
+                                                              "New Lower Bicutan",
+                                                              "North Daang Hari",
+                                                              "North Signal Village",
+                                                              "Palingon",
+                                                              "Pembo",
+                                                              "Pinagsama",
+                                                              "Pitogo",
+                                                              "Post Proper Northside",
+                                                              "Post Proper Southside",
+                                                              "San Miguel",
+                                                              "Santa Ana",
+                                                              "South Cembo",
+                                                              "South Daang Hari",
+                                                              "South Signal Village",
+                                                              "Tanyag",
+                                                              "Tuktukan",
+                                                              "Upper Bicutan",
+                                                              "Ususan",
+                                                              "Wawa",
+                                                              "West Rembo",
+                                                              "Western Bicutan"
+                                                          ]
+                                          },
+                                          {
+                                              "name":  "district",
+                                              "label":  "District",
+                                              "type":  "select",
+                                              "options":  [
+                                                              "1",
+                                                              "2"
+                                                          ]
+                                          },
+                                          {
+                                              "name":  "zip",
+                                              "label":  "Zip Code",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "residency",
+                                              "label":  "Years of Residency",
+                                              "type":  "text"
+                                          }
+                                      ]
+                       }
+                   ]
+    },
+    {
+        "title":  "Schools and Academic",
+        "groups":  [
+                       {
+                           "title":  "",
+                           "fields":  [
+                                          {
+                                              "name":  "course",
+                                              "label":  "Course",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "yearLevel",
+                                              "label":  "Year Level",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "school",
+                                              "label":  "School",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "schoolAddress",
+                                              "label":  "School Address",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "laderized",
+                                              "label":  "Laderized",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "gwa",
+                                              "label":  "SWA/GWA",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "units",
+                                              "label":  "Units Enrolled",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "courseDuration",
+                                              "label":  "Course Duration",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "semestersRemaining",
+                                              "label":  "Semesters Remaining",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "graduating",
+                                              "label":  "Graduating",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "transferee",
+                                              "label":  "Transferee",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "shiftee",
+                                              "label":  "Shiftee",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "status",
+                                              "label":  "Status",
+                                              "type":  "text"
+                                          }
+                                      ]
+                       }
+                   ]
+    },
+    {
+        "title":  "Education",
+        "groups":  [
+                       {
+                           "title":  "Elementary",
+                           "fields":  [
+                                          {
+                                              "name":  "elemSchool",
+                                              "label":  "School",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "elemType",
+                                              "label":  "Type",
+                                              "type":  "select",
+                                              "options":  [
+                                                              "Public",
+                                                              "Private"
+                                                          ]
+                                          },
+                                          {
+                                              "name":  "elemAddress",
+                                              "label":  "Address",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "elemYears",
+                                              "label":  "Years",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "elemHonors",
+                                              "label":  "Honors",
+                                              "type":  "text"
+                                          }
+                                      ]
+                       },
+                       {
+                           "title":  "Junior High School",
+                           "fields":  [
+                                          {
+                                              "name":  "jhsSchool",
+                                              "label":  "School",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "jhsType",
+                                              "label":  "Type",
+                                              "type":  "select",
+                                              "options":  [
+                                                              "Public",
+                                                              "Private"
+                                                          ]
+                                          },
+                                          {
+                                              "name":  "jhsAddress",
+                                              "label":  "Address",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "jhsYears",
+                                              "label":  "Years",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "jhsHonors",
+                                              "label":  "Honors",
+                                              "type":  "text"
+                                          }
+                                      ]
+                       },
+                       {
+                           "title":  "Senior High School",
+                           "fields":  [
+                                          {
+                                              "name":  "shsSchool",
+                                              "label":  "School",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "shsType",
+                                              "label":  "Type",
+                                              "type":  "select",
+                                              "options":  [
+                                                              "Public",
+                                                              "Private"
+                                                          ]
+                                          },
+                                          {
+                                              "name":  "shsAddress",
+                                              "label":  "Address",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "shsYears",
+                                              "label":  "Years",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "shsHonors",
+                                              "label":  "Honors",
+                                              "type":  "text"
+                                          }
+                                      ]
+                       }
+                   ]
+    },
+    {
+        "title":  "Family",
+        "groups":  [
+                       {
+                           "title":  "Father",
+                           "fields":  [
+                                          {
+                                              "name":  "fatherName",
+                                              "label":  "Name",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "fatherContact",
+                                              "label":  "Contact",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "fatherAddress",
+                                              "label":  "Address",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "fatherOccupation",
+                                              "label":  "Occupation",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "fatherWorkplace",
+                                              "label":  "Workplace",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "fatherEducational",
+                                              "label":  "Educational Attainment",
+                                              "type":  "text"
+                                          }
+                                      ]
+                       },
+                       {
+                           "title":  "Mother",
+                           "fields":  [
+                                          {
+                                              "name":  "motherName",
+                                              "label":  "Name",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "motherContact",
+                                              "label":  "Contact",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "motherAddress",
+                                              "label":  "Address",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "motherOccupation",
+                                              "label":  "Occupation",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "motherWorkplace",
+                                              "label":  "Workplace",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "motherEducational",
+                                              "label":  "Educational Attainment",
+                                              "type":  "text"
+                                          }
+                                      ]
+                       }
+                   ]
+    }
+]
