@@ -1,14 +1,7 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import sections from '../data/applicationSections.json'
 
 const requiredFields = ['firstName', 'lastName', 'email', 'school']
-const progress = [
-  { id: 'application', title: 'Application for Scholarship' },
-  { id: 'documents', title: 'Submission of Documents' },
-  { id: 'screening', title: 'CI Screening' },
-  { id: 'letter', title: 'Issuance of Letter' },
-  { id: 'allowance', title: 'Claiming of Allowance' },
-]
 
 export function FormField({ name, label, type = 'text', options, value = '', onChange, required, invalid }) {
   const attributes = {
@@ -99,23 +92,5 @@ export function Record({ record }) {
       ))}
       <a href="#edit" className="portal-button w-fit">Edit Details</a>
     </>}
-  </>
-}
-
-export function Overview({ record }) {
-  return <>
-    <h1 className="page-title">Student Overview</h1>
-    <section className="space-y-3 rounded-xl border border-portal-line bg-portal-sky p-5">
-      <h2 className="text-xl font-semibold">{record ? `${record.firstName} ${record.lastName}` : 'Scholarship Application'}</h2>
-      <p>{record ? `Saved locally · ${record.school}` : 'No application saved.'}</p>
-      <a href={record ? '#record' : '#apply'} className="portal-button">{record ? 'View my Application' : 'Apply now!'}</a>
-    </section>
-    <h2 className="text-xl font-semibold text-portal-blue">My Progress</h2>
-    <ol className="grid list-decimal gap-2 pl-6">
-      {progress.map(({ id, title }) => <li key={id} className="portal-panel">
-        <h3 className="font-semibold">{title}</h3>
-        <p className="text-sm text-neutral-600">{id === 'application' && record ? 'Saved for this session' : 'Awaiting completion'}</p>
-      </li>)}
-    </ol>
   </>
 }

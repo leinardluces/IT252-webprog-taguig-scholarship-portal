@@ -1,7 +1,8 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import { announcements, checklist, documents, notifications, payments } from '../data/scholarships'
 import Hero from './Hero'
 import ScholarshipCard from './ScholarshipCard'
+import { Overview } from './StudentOverview'
 
 const peso = new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP', maximumFractionDigits: 0 })
 
@@ -21,9 +22,9 @@ function CardSection({ title, href, items, isDocument }) {
   </section>
 }
 
-export function Home() {
+export function Home({ submission }) {
   return <>
-    <Hero applicationHref="#apply" />
+    {submission ? <Overview submission={submission} /> : <Hero applicationHref="#apply" />}
     <CardSection title="Announcement" href="#announcements" items={announcements} />
     <CardSection title="Requirements" href="#requirements" items={documents} isDocument />
   </>

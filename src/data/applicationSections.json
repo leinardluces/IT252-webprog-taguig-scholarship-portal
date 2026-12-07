@@ -184,6 +184,26 @@
                                               "type":  "text"
                                           },
                                           {
+                                              "name":  "applicationType",
+                                              "label":  "Application Type",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "scholarshipType",
+                                              "label":  "Scholarship Type",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "semester",
+                                              "label":  "Semester",
+                                              "type":  "text"
+                                          },
+                                          {
+                                              "name":  "schoolYear",
+                                              "label":  "School Year",
+                                              "type":  "text"
+                                          },
+                                          {
                                               "name":  "school",
                                               "label":  "School",
                                               "type":  "text"
