@@ -1,8 +1,10 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import Navbar from './components/Navbar'
 import { Announcements, Disbursement, Home, Notifications, Requirements, SubmissionRequirements } from './components/PortalContent'
 import { ApplicationForm, Overview, Record } from './components/Application'
 import { AuthPage, Profile, Settings } from './components/Account'
+
+import { createDemoAccounts } from './data/demoAccounts'
 
 const navigation = [
   { id: 'home', label: 'Home' },
@@ -16,6 +18,7 @@ function currentPage() {
 
 export default function App() {
   const [page, setPage] = useState(currentPage)
+  const [submitAccount] = useState(createDemoAccounts)
   const [query, setQuery] = useState('')
   const [record, setRecord] = useState(null)
   const [profile, setProfile] = useState({})
@@ -49,9 +52,9 @@ export default function App() {
     overview: <Overview record={record} />,
     profile: <Profile profile={profile} onSave={setProfile} />,
     settings: <Settings preferences={preferences} onPreferenceChange={(id, enabled) => setPreferences((current) => ({ ...current, [id]: enabled }))} />,
-    login: <AuthPage key="login" page="login" />,
-    register: <AuthPage key="register" page="register" />,
-    password: <AuthPage key="password" page="password" />,
+    login: <AuthPage key="login" page="login" onSubmit={submitAccount} />,
+    register: <AuthPage key="register" page="register" onSubmit={submitAccount} />,
+    password: <AuthPage key="password" page="password" onSubmit={submitAccount} />,
   }
 
   return <>

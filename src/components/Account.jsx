@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import logo from '../assets/logo.png'
 import { FormField } from './Application'
 
@@ -9,37 +9,33 @@ const confirm = { name: 'confirm', label: 'Confirm Password', type: 'password' }
 const authPages = {
   login: { title: 'Welcome', fields: [email, password], action: 'Continue' },
   register: { title: 'Create Account', fields: [email, username, password, confirm], action: 'Create Account' },
-  password: { title: 'Change Password', fields: [email, { ...password, label: 'New Password' }, confirm], action: 'Continue' },
+  password: { title: 'Change Password', fields: [email, { ...password, name: 'currentPassword', label: 'Current Password' }, { ...password, label: 'New Password' }, confirm], action: 'Continue' },
 }
 
-export function AuthPage({ page }) {
+export function AuthPage({ page, onSubmit }) {
   const [values, setValues] = useState({})
   const [error, setError] = useState('')
   const { title, fields, action } = authPages[page]
 
   function submit(event) {
     event.preventDefault()
-    if (page !== 'login' && values.password.length < 8) {
-      setError('Use at least eight characters for the sample password.')
-    } else if (page !== 'login' && values.password !== values.confirm) {
-      setError('Passwords must match.')
-    } else {
-      window.location.hash = page === 'login' ? 'home' : 'login'
-    }
+    const message = onSubmit(page, values)
+    setError(message)
+    if (!message) window.location.hash = page === 'login' ? 'home' : 'login'
   }
 
   return (
     <section className="portal-panel mx-auto w-full max-w-md space-y-4">
       <img src={logo} alt="" className="mx-auto size-20 object-contain" />
       <h1 className="text-center text-2xl font-semibold text-brand-dark">{title}</h1>
-      <p className="text-sm text-neutral-600">This is a portal demo. Use sample credentials.</p>
+      <p className="text-sm text-neutral-600">Use sample credentials. Demo accounts last until the page is reloaded.</p>
       <form className="grid gap-3" onSubmit={submit}>
         {fields.map((field) => <FormField key={field.name} {...field} required value={values[field.name]} onChange={(name, value) => { setValues((current) => ({ ...current, [name]: value })); setError('') }} />)}
         {error && <p role="alert" className="text-brand-dark">{error}</p>}
         <button className="portal-button" type="submit">{action}</button>
       </form>
       {page === 'login' ? <div className="flex flex-wrap justify-between gap-2 text-sm">
-        <a className="portal-link" href="#password">Forgot Password?</a>
+        <a className="portal-link" href="#password">Change Password</a>
         <a className="portal-link" href="#register">Register Here</a>
       </div> : <a className="portal-link" href="#login">Back to sign in</a>}
     </section>
