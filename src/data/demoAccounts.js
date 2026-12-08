@@ -1,15 +1,18 @@
 ﻿export function createDemoAccounts() {
   const accounts = new Map()
 
-  return function submitAccount(page, values) {
-    const email = (values.email ?? '').trim().toLowerCase()
+  return function submitAccount(page, values, onSignIn) {
+    const email = (values.email ?? '').trim()
+    const accountKey = email.toLowerCase()
     const { password = '', confirm, currentPassword } = values
-    const account = accounts.get(email)
+    const account = accounts.get(accountKey)
     const noAccount = 'No account found for this email. Create an account first.'
 
     if (page === 'login') {
       if (!account) return noAccount
-      return account.password === password ? '' : 'Incorrect password. Try again.'
+      if (account.password !== password) return 'Incorrect password. Try again.'
+      onSignIn?.({ email: account.email, username: account.username })
+      return ''
     }
 
     if (page === 'register') {
@@ -17,13 +20,15 @@
       if (!values.username?.trim()) return 'Enter a username.'
     } else {
       if (!account) return noAccount
-      if (account.password !== currentPassword) return 'Incorrect current password.'
+      if (page === 'password' && account.password !== currentPassword) return 'Incorrect current password.'
     }
 
-    if (password.length < 8) return 'Use at least eight characters for the sample password.'
+    if (password.length < 8) return 'Use at least eight characters for your password.'
     if (password !== confirm) return 'Passwords must match.'
 
-    accounts.set(email, { password })
+    accounts.set(accountKey, account
+      ? { ...account, password }
+      : { email, username: values.username.trim(), password })
     return ''
   }
 }

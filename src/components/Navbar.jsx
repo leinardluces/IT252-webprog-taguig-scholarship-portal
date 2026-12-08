@@ -1,7 +1,8 @@
 ﻿import { useState } from "react";
 import logo from "../assets/logo.png";
+import { Notifications } from "./PortalContent";
 
-export default function Navbar({ page, links }) {
+export default function Navbar({ page, links, profile, preferences, notificationRead, onNotificationRead, onSignOut }) {
   const [openMenu, setOpenMenu] = useState("");
   const toggle = (menu) =>
     setOpenMenu((current) => (current === menu ? "" : menu));
@@ -10,6 +11,12 @@ export default function Navbar({ page, links }) {
     <header className="bg-brand text-white">
       <nav
         aria-label="Main navigation"
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && openMenu === "notifications") {
+            setOpenMenu("");
+            event.currentTarget.querySelector('[aria-controls="notification-dropdown"]')?.focus();
+          }
+        }}
         className="relative mx-auto flex min-h-[62px] max-w-[1440px] flex-wrap items-center justify-between gap-x-3 px-4 sm:px-8"
       >
         <a
@@ -50,11 +57,13 @@ export default function Navbar({ page, links }) {
             </li>
           ))}
         </ul>
-        <div className="flex items-center gap-2 py-2">
-          <a
-            href="#notifications"
+        <div className="flex items-center gap-2 py-2 md:ml-auto">
+          <button
+            type="button"
             aria-label="Notifications"
-            onClick={() => setOpenMenu("")}
+            aria-expanded={openMenu === "notifications"}
+            aria-controls="notification-dropdown"
+            onClick={() => toggle("notifications")}
             className="rounded px-2 py-1 hover:bg-brand-dark"
           >
             <svg
@@ -67,7 +76,20 @@ export default function Navbar({ page, links }) {
             >
               <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0" />
             </svg>
-          </a>
+          </button>
+          <section
+            id="notification-dropdown"
+            aria-labelledby="notification-heading"
+            hidden={openMenu !== "notifications"}
+            className="absolute right-4 top-full z-10 max-h-[65vh] w-96 max-w-[calc(100%_-_2rem)] space-y-3 overflow-y-auto rounded-lg border border-neutral-200 bg-white p-4 text-neutral-900 shadow-lg"
+          >
+            <Notifications
+              preferences={preferences}
+              readById={notificationRead}
+              onReadChange={onNotificationRead}
+              onSelect={() => setOpenMenu("")}
+            />
+          </section>
           <button
             type="button"
             aria-controls="account-navigation"
@@ -81,12 +103,17 @@ export default function Navbar({ page, links }) {
         <ul
           id="account-navigation"
           hidden={openMenu !== "account"}
-          className="absolute right-4 top-full z-10 min-w-52 rounded-lg border border-neutral-200 bg-white p-2 text-neutral-900 shadow-lg"
+          className="absolute right-4 top-full z-10 w-64 max-w-[calc(100%_-_2rem)] rounded-lg border border-neutral-200 bg-white p-2 text-neutral-900 shadow-lg"
         >
+          {profile && (
+            <li className="mb-1 border-b border-neutral-200 px-3 py-2">
+              <p className="break-words font-semibold">{profile.username}</p>
+              <p className="break-words text-sm text-neutral-600">{profile.email}</p>
+            </li>
+          )}
           {[
             ["profile", "Edit Profile"],
             ["requirements", "Requirements"],
-            ["overview", "Student Overview"],
             ["record", "My Record"],
             ["settings", "Settings"],
             ["login", "Sign Out"],
@@ -94,7 +121,10 @@ export default function Navbar({ page, links }) {
             <li key={id}>
               <a
                 href={`#${id}`}
-                onClick={() => setOpenMenu("")}
+                onClick={() => {
+                  if (id === "login" && profile) onSignOut();
+                  setOpenMenu("");
+                }}
                 className="block rounded px-3 py-2 hover:bg-portal-sky"
               >
                 {label}

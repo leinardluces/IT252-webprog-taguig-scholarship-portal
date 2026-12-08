@@ -97,42 +97,79 @@ export function SubmissionRequirements() {
   </>
 }
 
-export function Notifications({ preferences }) {
+export function Notifications({ preferences, readById, onReadChange, onSelect }) {
   const [importantOnly, setImportantOnly] = useState(false)
   const items = notifications.filter(({ id, important }) => preferences[id] && (!importantOnly || important))
   return <>
-    <h1 className="page-title">Notifications</h1>
+    <h2 id="notification-heading" className="text-lg font-semibold text-portal-blue">Notifications</h2>
     <div className="flex gap-2" aria-label="Filter notifications" role="group">
-      {[{ label: 'All', value: false }, { label: 'Important', value: true }].map(({ label, value }) => (
-        <button type="button" key={label} aria-pressed={importantOnly === value} onClick={() => setImportantOnly(value)} className={`rounded-full border border-portal-line px-4 py-1 ${importantOnly === value ? 'bg-portal-blue text-white' : 'bg-white'}`}>{label}</button>
-      ))}
+      <button type="button" aria-pressed={!importantOnly} onClick={() => setImportantOnly(false)} className={`rounded-full border border-portal-line px-4 py-1 ${importantOnly ? 'bg-white' : 'bg-portal-blue text-white'}`}>All</button>
+      <button type="button" aria-pressed={importantOnly} onClick={() => setImportantOnly(true)} className={`rounded-full border border-brand px-4 py-1 ${importantOnly ? 'bg-brand-dark text-white' : 'bg-white text-brand-dark hover:bg-red-50'}`}>Important</button>
     </div>
     {items.length === 0 && <p role="status">No notifications in this view.</p>}
     <ul className="grid gap-3">
-      {items.map(({ id, title, date, text, href }) => (
-        <li key={id} className="portal-panel">
-          <h2 className="font-semibold">{href ? <a className="portal-link" href={href}>{title}</a> : title}</h2>
-          <p className="my-1">{text}</p><p className="text-sm text-neutral-600">{date}</p>
-        </li>
-      ))}
+      {items.map(({ id, title, date, text, href, important }) => {
+        const read = Boolean(readById[id])
+        const cardClass = `relative rounded-lg border border-neutral-200 p-3 ${read ? 'bg-white' : 'bg-neutral-50'}`
+        const actionClass = 'block w-full rounded text-left after:absolute after:inset-0 after:rounded-lg'
+        const content = <>
+          <span className={`block text-black ${read ? 'font-medium' : 'font-bold'}`}>{title}</span>
+          <span className="my-1 block text-sm">{text}</span>
+          <span className="block text-xs text-neutral-600">{date}</span>
+        </>
+        return (
+          <li key={id} className={cardClass}>
+            {href ? (
+              <a className={actionClass} href={href} onClick={() => { onReadChange(id, true); onSelect() }}>{content}</a>
+            ) : (
+              <button type="button" className={`${actionClass} disabled:cursor-default`} disabled={read} onClick={() => onReadChange(id, true)}>{content}</button>
+            )}
+            <div className="mt-2 flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className={`rounded-full px-2 py-0.5 text-xs ${read ? 'bg-neutral-100 text-neutral-700' : 'bg-portal-sky font-semibold text-portal-blue'}`}>{read ? 'Read' : 'Unread'}</span>
+                {important && <span className="rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold text-brand-dark">Important</span>}
+              </div>
+              {read && (
+              <button
+                type="button"
+                className="portal-link relative z-10 py-1 text-xs"
+                aria-label={`Mark ${title} as unread`}
+                onClick={() => onReadChange(id, false)}
+              >
+                Mark as unread
+              </button>
+              )}
+            </div>
+          </li>
+        )
+      })}
     </ul>
   </>
 }
 
 export function Disbursement() {
   return <>
-    <h1 className="page-title">Disbursement</h1>
-    <section className="rounded-xl border border-portal-line bg-portal-sky p-6">
-      <h2 className="font-semibold">Total Disbursement</h2>
-      <p className="my-2 text-3xl font-bold text-portal-blue">{peso.format(payments.reduce((total, { amount }) => total + amount, 0))}</p>
-      <p className="text-sm">{payments.length} applications</p>
+    <h1 className="text-2xl font-bold">Disbursement</h1>
+    <section className="relative flex min-h-[150px] items-center overflow-hidden rounded-[10px] border border-[#dcc460] bg-[#eedc8f] px-5 py-6 sm:px-7">
+      <div className="relative z-10">
+        <h2 className="text-lg font-bold">Total Disbursement</h2>
+        <p className="my-1 text-[32px] font-extrabold">{peso.format(payments.reduce((total, { amount }) => total + amount, 0))}</p>
+        <p className="text-neutral-700">{payments.length} {payments.length === 1 ? 'application' : 'applications'}</p>
+      </div>
+      <div aria-hidden="true" className="pointer-events-none absolute -right-4 -bottom-8 h-[140px] w-[170px] opacity-30 sm:opacity-100">
+        <span className="absolute -top-4 left-1 h-12 w-[150px] -skew-y-[14deg] rounded-t-[16px] border-[10px] border-[#8e7620]" />
+        <span className="absolute inset-0 rounded-[16px] border-[10px] border-[#8e7620] bg-[#eedc8f]" />
+      </div>
     </section>
-    <h2 className="text-xl font-semibold text-portal-blue">History</h2>
-    <ul className="grid gap-3">
+    <h2 className="text-2xl font-bold">History</h2>
+    <ul className="divide-y divide-neutral-200 border-b border-neutral-200">
       {payments.map(({ id, amount, date }) => (
-        <li key={id} className="portal-panel flex flex-wrap items-center justify-between gap-3">
-          <div><p className="font-semibold text-portal-blue">+{peso.format(amount)}</p><p className="text-sm">Application No. {id}</p></div>
-          <p className="text-sm text-neutral-600">{date}</p>
+        <li key={id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-3 py-4 sm:px-5">
+          <div>
+            <p className="text-xl font-medium text-[#2e6b2e]">+{peso.format(amount)}</p>
+            <p className="text-xs">Application No. <strong>{id}</strong></p>
+          </div>
+          <p className="text-[13px]">{date}</p>
         </li>
       ))}
     </ul>

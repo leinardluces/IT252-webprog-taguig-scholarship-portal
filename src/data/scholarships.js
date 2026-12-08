@@ -18,9 +18,9 @@ export const checklist = [
 ]
 
 export const notifications = [
-  { id: 'review', title: 'Application Under Review', text: 'Your scholarship application is being reviewed. We’ll notify you once there’s an update.', date: '10:00 AM', important: true },
+  { id: 'review', title: 'Application Under Review', text: 'Your scholarship application is being reviewed. We’ll notify you once there’s an update.', date: '10:00 AM' },
   { id: 'schedule', title: 'Submission Schedule Available', text: 'Check your assigned submission date by barangay. Submit your requirements from 8 AM to 3 PM.', date: 'September 18, 2025', important: true, href: '#submission-requirements' },
-  { id: 'announcement', title: 'Scholarship Announcement', text: 'The submission schedule for SY 2026–2027 will be announced this week. Prepare your requirements!', date: 'September 16, 2025', href: '#announcements' },
+  { id: 'announcement', title: 'Scholarship Announcement', text: 'The submission schedule for SY 2026–2027 will be announced this week. Prepare your requirements!', date: 'September 16, 2025', important: true, href: '#announcements' },
 ]
 
 export const payments = [

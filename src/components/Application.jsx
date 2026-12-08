@@ -51,7 +51,16 @@ export function ApplicationForm({ record, onSave, editing }) {
               {title}<span aria-hidden="true">{openSection === title ? '−' : '+'}</span>
             </button>
           </h2>
-          <div id={`section-${title.replaceAll(' ', '-')}`} hidden={openSection !== title} className="space-y-4 p-4">
+          <fieldset
+            aria-label={title}
+            id={`section-${title.replaceAll(' ', '-')}`}
+            hidden={openSection !== title}
+            disabled={editing && title === 'Schools and Academic'}
+            className="space-y-4 p-4 disabled:bg-neutral-50"
+          >
+            {editing && title === 'Schools and Academic' && (
+              <p className="text-sm text-neutral-600">Academic details are read-only after submission.</p>
+            )}
             {groups.map(({ title: group, fields }) => (
               <div key={group}>
                 {group && <h3 className="mb-2 font-semibold text-portal-blue">{group}</h3>}
@@ -60,7 +69,7 @@ export function ApplicationForm({ record, onSave, editing }) {
                 </div>
               </div>
             ))}
-          </div>
+          </fieldset>
         </section>
       ))}
       {Object.values(errors).some(Boolean) && <p role="alert" className="text-brand-dark">Enter a first name, last name, valid email address, and school.</p>}
