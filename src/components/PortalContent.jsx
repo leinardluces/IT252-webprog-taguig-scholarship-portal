@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { announcements, checklist, documents, notifications, payments } from '../data/scholarships'
 import Hero from './Hero'
+import BackLink from './BackLink'
 import ScholarshipCard from './ScholarshipCard'
 import { Overview } from './StudentOverview'
 
@@ -70,6 +71,7 @@ export function Announcements() {
 export function Requirements({ query, onQueryChange }) {
   const matches = documents.filter(({ title }) => title.toLowerCase().includes(query.trim().toLowerCase()))
   return <>
+    <BackLink />
     <h1 className="page-title">Requirements</h1>
     <label className="block max-w-sm font-medium">
       Search requirements

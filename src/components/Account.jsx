@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import logo from '../assets/logo.png'
 import { FormField } from './Application'
+import BackLink from './BackLink'
 
 const email = { name: 'email', label: 'Email Address', type: 'email' }
 const username = { name: 'username', label: 'Username' }
@@ -51,8 +52,8 @@ export function Profile({ profile, onSave }) {
   const [saved, setSaved] = useState(false)
   const initials = profile.username?.trim().split(/\s+/).slice(0, 2).map((part) => part.charAt(0)).join('').toUpperCase()
   return <>
+    <BackLink />
     <h1 className="page-title">Edit Profile</h1>
-    <p className="text-sm text-neutral-600">Use sample information. Profile changes last for this session.</p>
     <form className="portal-panel mx-auto grid w-full max-w-lg gap-3" onSubmit={(event) => { event.preventDefault(); onSave(values); setSaved(true) }}>
       <div className="mb-2 grid justify-items-center gap-1 border-b border-neutral-200 pb-4 text-center">
         <div aria-hidden="true" className="relative mb-2 grid size-16 place-items-center overflow-hidden rounded-full bg-portal-sky text-xl font-semibold text-portal-blue">
@@ -61,21 +62,21 @@ export function Profile({ profile, onSave }) {
         {profile.username && <p className="max-w-full wrap-break-word font-semibold">{profile.username}</p>}
         {profile.email && <p className="max-w-full wrap-break-word text-sm text-neutral-600">{profile.email}</p>}
       </div>
-      {[username, email, { name: 'phone', label: 'Phone Number', type: 'tel' }].map((field) => (
+      {[username, { name: 'phone', label: 'Phone Number', type: 'tel' }].map((field) => (
         <FormField key={field.name} {...field} value={values[field.name]} onChange={(name, value) => { setValues((current) => ({ ...current, [name]: value })); setSaved(false) }} />
       ))}
       <button type="submit" className="portal-button w-fit">Save Changes</button>
-      {saved && <p role="status">Profile saved for this session.</p>}
+      {saved && <p role="status">Profile updated successfully.</p>}
     </form>
   </>
 }
 
 export function Settings({ preferences, onPreferenceChange }) {
   return <>
+    <BackLink />
     <h1 className="page-title">Settings</h1>
     <section className="portal-panel space-y-3">
       <h2 className="font-semibold">Notification Settings</h2>
-      <p className="text-sm text-neutral-600">Preferences apply to the demo notifications during this session.</p>
       {[{ id: 'review', label: 'Application Updates' }, { id: 'announcement', label: 'Announcements' }, { id: 'schedule', label: 'Submission Schedule' }].map(({ id, label }) => (
         <label key={id} className="flex items-center justify-between gap-4 border-t border-neutral-200 pt-3">
           {label}<input type="checkbox" checked={preferences[id]} onChange={(event) => onPreferenceChange(id, event.target.checked)} className="size-4 accent-brand" />

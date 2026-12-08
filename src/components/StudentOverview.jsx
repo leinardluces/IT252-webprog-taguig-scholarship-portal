@@ -9,7 +9,6 @@
 const overviewFields = [
   ['applicationType', 'Application Type'],
   ['scholarshipType', 'Scholarship Type'],
-  ['status', 'Record Status'],
   ['course', 'Course'],
   ['yearLevel', 'Year Level'],
   ['semester', 'Semester'],

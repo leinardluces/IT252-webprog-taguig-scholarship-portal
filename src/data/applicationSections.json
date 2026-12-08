@@ -186,12 +186,14 @@
                                           {
                                               "name":  "applicationType",
                                               "label":  "Application Type",
-                                              "type":  "text"
+                                              "type":  "select",
+                                              "options":  ["New Applicant", "Renewing"]
                                           },
                                           {
                                               "name":  "scholarshipType",
                                               "label":  "Scholarship Type",
-                                              "type":  "text"
+                                              "type":  "select",
+                                              "options":  ["Basic", "Basic +", "HPP"]
                                           },
                                           {
                                               "name":  "semester",
@@ -215,8 +217,9 @@
                                           },
                                           {
                                               "name":  "laderized",
-                                              "label":  "Laderized",
-                                              "type":  "text"
+                                              "label":  "Ladderized",
+                                              "type":  "select",
+                                              "options":  ["Yes", "No"]
                                           },
                                           {
                                               "name":  "gwa",
@@ -241,22 +244,20 @@
                                           {
                                               "name":  "graduating",
                                               "label":  "Graduating",
-                                              "type":  "text"
+                                              "type":  "select",
+                                              "options":  ["Yes", "No"]
                                           },
                                           {
                                               "name":  "transferee",
                                               "label":  "Transferee",
-                                              "type":  "text"
+                                              "type":  "select",
+                                              "options":  ["Yes", "No"]
                                           },
                                           {
                                               "name":  "shiftee",
                                               "label":  "Shiftee",
-                                              "type":  "text"
-                                          },
-                                          {
-                                              "name":  "status",
-                                              "label":  "Status",
-                                              "type":  "text"
+                                              "type":  "select",
+                                              "options":  ["Yes", "No"]
                                           }
                                       ]
                        }

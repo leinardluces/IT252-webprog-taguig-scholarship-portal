@@ -22,6 +22,7 @@ export default function App() {
   const [submitAccount] = useState(createDemoAccounts)
   const [query, setQuery] = useState('')
   const [submission, setSubmission] = useState(null)
+  const [recordUpdated, setRecordUpdated] = useState(false)
   const record = submission?.record ?? null
   const [profile, setProfile] = useState(null)
   const [guestProfile, setGuestProfile] = useState({})
@@ -30,7 +31,9 @@ export default function App() {
 
   useEffect(() => {
     function navigate() {
-      setPage(currentPage())
+      const nextPage = currentPage()
+      setPage(nextPage)
+      if (nextPage !== 'record') setRecordUpdated(false)
       window.scrollTo(0, 0)
       document.getElementById('portal-main')?.focus({ preventScroll: true })
     }
@@ -44,6 +47,7 @@ export default function App() {
       submittedAt: new Date(),
     }
     setSubmission({ ...metadata, record: application })
+    setRecordUpdated(page === 'edit')
     window.location.hash = page === 'edit' ? 'record' : 'home'
   }
 
@@ -57,7 +61,7 @@ export default function App() {
     'submission-requirements': <SubmissionRequirements />,
     apply: <ApplicationForm key="apply" onSave={saveApplication} />,
     edit: record ? <ApplicationForm key="edit" record={record} onSave={saveApplication} editing /> : <Record record={null} />,
-    record: <Record record={record} />,
+    record: <Record record={record} updated={recordUpdated} />,
     overview: <Overview submission={submission} />,
     profile: <Profile profile={profile ?? guestProfile} onSave={profile ? setProfile : setGuestProfile} />,
     settings: <Settings preferences={preferences} onPreferenceChange={(id, enabled) => setPreferences((current) => ({ ...current, [id]: enabled }))} />,
